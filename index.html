@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b2c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Groundwork Pro</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">LANDSCAPE BUSINESS HQ</div><h1>Groundwork <span>Pro</span></h1></div><div class="avatar">GP</div></header>
+<main id="app">
+<section class="page active" id="home">
+ <div class="welcome"><div><p class="eyebrow">YOUR BUSINESS AT A GLANCE</p><h2>Let's get to work.</h2><p class="muted">A clearer view of what's happening.</p></div><div class="leaf">✳</div></div>
+ <div class="stats"><article><small>Active jobs</small><strong id="statJobs">0</strong></article><article><small>Open bids</small><strong id="statBids">0</strong></article><article><small>Hours this week</small><strong id="statHours">0.0</strong></article><article><small>Tracked expenses</small><strong id="statExpenses">$0</strong></article></div>
+ <div class="section-head"><h3>Quick actions</h3></div>
+ <div class="quick"><button data-go="bids">＋ Create a bid</button><button data-go="jobs">＋ Add a job</button><button data-go="clock">◷ Start time clock</button></div>
+ <div class="section-head"><h3>Business snapshot</h3><span class="muted">Based on saved records</span></div>
+ <div class="panel"><div class="snapshot-row"><span>Estimated bid value</span><b id="snapBids">$0.00</b></div><div class="snapshot-row"><span>Recorded labor hours</span><b id="snapHours">0.0</b></div><p class="hint">Add bids, jobs, expenses and time entries to build your business picture.</p></div>
+</section>
+
+<section class="page" id="assistant">
+ <div class="page-title"><p class="eyebrow">YOUR OFFICE PARTNER</p><h2>AI Assistant</h2><p class="muted">Ask about your jobs, bids, time and business numbers.</p></div>
+ <div class="notice">The assistant can analyze saved app records. In this starter version, replies are demo insights—not a connected AI model yet.</div>
+ <div class="chips"><button class="prompt">How much is in my open bids?</button><button class="prompt">How many hours have I logged?</button><button class="prompt">Give me a business snapshot</button></div>
+ <div class="chat" id="chat"><div class="bubble bot">Hey! I'm your Groundwork Pro office assistant. I can summarize the information you've entered here. What would you like to know?</div></div>
+ <form id="chatForm" class="composer"><input id="chatInput" placeholder="Ask your business assistant…" autocomplete="off"><button>Send</button></form>
+</section>
+
+<section class="page" id="clock">
+ <div class="page-title"><p class="eyebrow">TRACK YOUR WORK</p><h2>Time Clock</h2><p class="muted">Record time against a job.</p></div>
+ <div class="panel clock-panel"><div class="clock-status" id="clockStatus">NOT CLOCKED IN</div><div class="timer" id="timer">00:00:00</div><label>Choose job<select id="clockJob"><option value="">Select a job</option></select></label><button class="primary wide" id="clockBtn">Clock in</button><p class="hint">Keep this page open while timing. This starter does not yet guarantee background timing if the browser is closed.</p></div>
+ <div class="section-head"><h3>Recent time entries</h3></div><div id="timeList" class="stack empty">No time entries yet.</div>
+</section>
+
+<section class="page" id="bids">
+ <div class="page-title"><p class="eyebrow">PRICE WITH CONFIDENCE</p><h2>Bids & Estimates</h2><p class="muted">Build an estimate from real project costs.</p></div>
+ <form id="bidForm" class="panel form">
+ <label>Customer / project<input id="bidName" required placeholder="e.g. Smith backyard renovation"></label>
+ <div class="two"><label>Labor cost ($)<input id="labor" type="number" min="0" step=".01" value="0"></label><label>Materials ($)<input id="materials" type="number" min="0" step=".01" value="0"></label></div>
+ <div class="two"><label>Equipment ($)<input id="equipment" type="number" min="0" step=".01" value="0"></label><label>Other costs ($)<input id="other" type="number" min="0" step=".01" value="0"></label></div>
+ <label>Target profit margin <span id="marginLabel">25%</span><input id="margin" type="range" min="5" max="70" value="25"></label>
+ <div class="estimate"><small>Suggested bid price</small><strong id="bidTotal">$0.00</strong><small id="bidCost">Total cost: $0.00</small></div>
+ <button class="primary wide">Save bid</button>
+ </form>
+ <div class="section-head"><h3>Saved bids</h3></div><div id="bidList" class="stack empty">No bids yet.</div>
+</section>
+
+<section class="page" id="jobs">
+ <div class="page-title"><p class="eyebrow">KEEP PROJECTS MOVING</p><h2>Jobs</h2><p class="muted">Customers, progress, photos and notes in one place.</p></div>
+ <form id="jobForm" class="panel form">
+ <label>Job / customer name<input id="jobName" required placeholder="Customer or project name"></label>
+ <label>Address<input id="jobAddress" placeholder="Job site address"></label>
+ <label>Job status<select id="jobStatus"><option>Lead</option><option>Bid sent</option><option>Scheduled</option><option>In progress</option><option>Completed</option><option>Paid</option></select></label>
+ <label>Notes<textarea id="jobNotes" rows="2" placeholder="Scope, access details, materials…"></textarea></label>
+ <label>Job photos<input id="jobPhotos" type="file" accept="image/*" multiple></label>
+ <button class="primary wide">Add job</button>
+ </form>
+ <div class="section-head"><h3>Your jobs</h3></div><div id="jobList" class="stack empty">No jobs yet.</div>
+</section>
+</main>
+<nav class="tabbar">
+ <button class="tab selected" data-tab="home"><b>⌂</b><span>Home</span></button>
+ <button class="tab" data-tab="assistant"><b>✳</b><span>AI</span></button>
+ <button class="tab" data-tab="clock"><b>◷</b><span>Clock</span></button>
+ <button class="tab" data-tab="bids"><b>＄</b><span>Bids</span></button>
+ <button class="tab" data-tab="jobs"><b>▣</b><span>Jobs</span></button>
+</nav>
+<script src="app.js"></script>
+</body></html>
