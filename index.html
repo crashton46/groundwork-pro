@@ -7,7 +7,23 @@
 </head>
 <body>
 <header class="top"><div><div class="eyebrow">LANDSCAPE BUSINESS HQ</div><h1>Groundwork <span>Pro</span></h1></div><div class="avatar">GP</div></header>
-<main id="app">
+<div id="authScreen" class="panel" style="max-width:420px;margin:60px auto;padding:24px;">
+  <h2>Groundwork Pro</h2>
+  <p class="muted">Sign in to access your business.</p>
+
+  <div class="form">
+    <label>Email</label>
+    <input id="authEmail" type="email" placeholder="Your email">
+
+    <label>Password</label>
+    <input id="authPassword" type="password" placeholder="Your password">
+
+    <button id="signInBtn">Sign In</button>
+    <p id="authMessage"></p>
+  </div>
+</div>
+
+<main id="app" style="display:none">
 <section class="page active" id="home">
  <div class="welcome"><div><p class="eyebrow">YOUR BUSINESS AT A GLANCE</p><h2>Let's get to work.</h2><p class="muted">A clearer view of what's happening.</p></div><div class="leaf">✳</div></div>
  <div class="stats"><article><small>Active jobs</small><strong id="statJobs">0</strong></article><article><small>Open bids</small><strong id="statBids">0</strong></article><article><small>Hours this week</small><strong id="statHours">0.0</strong></article><article><small>Tracked expenses</small><strong id="statExpenses">$0</strong></article></div>
