@@ -1,5 +1,5 @@
 
-const CACHE = "groundwork-pro-v3";
+const CACHE = "groundwork-pro-v4";
 const FILES = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest"];
 
 self.addEventListener("install", event => {
